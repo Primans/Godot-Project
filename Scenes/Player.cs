@@ -1,63 +1,95 @@
-
 using Godot;
+using System;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class Player : CharacterBody2D
 {
-    [Export]
-    public float Speed = 100f;
-
-    private AnimatedSprite2D animation;
-
-    // Håller reda på vilken riktning spelaren tittar åt
     private string facingDirection = "down";
+    bool isAttacking = false;
+    public int Damage = 1;
+    private AnimatedSprite2D animation;
+    private Area2D SwordHitbox;
+
 
     public override void _Ready()
     {
         animation = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        SwordHitbox = GetNode<Area2D>("SwordHitbox");
 
-        // Startar spelarens stillastående animation
-        animation.Play("idle_down");
+        SwordHitbox.Monitoring = false;
+        SwordHitbox.BodyEntered += OnSwordHitboxBodyEntered;
     }
+
+
+    public void OnSwordHitboxBodyEntered(Node2D body)
+    {
+        if (body is Enemy enemy)
+        {
+            // litet E eftersom det är en variabel som skapas för Enemy klassen
+            enemy.TakeDamage(Damage);
+        }
+    }
+
 
     public override void _PhysicsProcess(double delta)
     {
-        // Läser av WASD
         Vector2 direction = Input.GetVector(
-            "move_left",
-            "move_right",
-            "move_up",
-            "move_down"
+        "move_left", "move_right", "move_up", "move_down"
         );
 
-        // Bestämmer spelarens hastighet
-        Velocity = direction * Speed;
+        // kollar senaste direction
+        if (direction.X < 0)
+        {
+            facingDirection = "left";
+            SwordHitbox.Position = new Vector2(-20, 0);
+        }
+        else if (direction.X > 0)
+        {
+            facingDirection = "right";
+            SwordHitbox.Position = new Vector2(6, 0);
+        }
+        else if (direction.Y < 0)
+        {
+            facingDirection = "up";
+            SwordHitbox.Position = new Vector2(-7, -20);
+        }
+        else if (direction.Y > 0)
+        {
+            facingDirection = "down";
+            SwordHitbox.Position = new Vector2(-7, 20);
+        }
 
-        // Flyttar spelaren
+        Velocity = direction * 75;
         MoveAndSlide();
 
-        UpdateAnimation(direction);
-    }
 
-    private void UpdateAnimation(Vector2 direction)
-    {
-        // Om spelaren står stilla
-        if (direction == Vector2.Zero)
+        // kollar om man attackerar, då avslutar den _PhysicsProcess tills attacken är klar
+        // om man inte attackerar så sätter den isAttacking till false och fortsätter _PshysicsProcess funktionen som vanligt
+        if (isAttacking)
         {
-            animation.Play("idle_" + facingDirection);
+            if (!animation.IsPlaying())
+            {
+                isAttacking = false;
+                SwordHitbox.Monitoring = false;
+            }
             return;
         }
 
-        // Bestämmer vilken riktning spelaren rör sig åt
-        if (Mathf.Abs(direction.X) > Mathf.Abs(direction.Y))
+        if (Input.IsActionJustPressed("attack"))
         {
-            facingDirection = direction.X > 0 ? "right" : "left";
+            isAttacking = true;
+            animation.Play("attack_" + facingDirection);
+            SwordHitbox.Monitoring = true;
+            return;
+        }
+
+        if (direction == Vector2.Zero)
+        {
+            animation.Play("idle_" + facingDirection);
         }
         else
         {
-            facingDirection = direction.Y > 0 ? "down" : "up";
+            animation.Play("run_" + facingDirection);
         }
-
-        // Spelar gånganimationen
-        animation.Play("run_" + facingDirection);
     }
 }

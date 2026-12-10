@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://lt8ggnvnmxug"]
+
+[ext_resource type="Texture2D" uid="uid://c4bbcgtj2pb0r" path="res://Sprites/Enemies/BAT/Bat idle.png" id="1_a67yq"]
+[ext_resource type="Script" uid="uid://coblr13oap38s" path="res://Scenes/EnemyBat.cs" id="1_ih1yt"]
+[ext_resource type="Texture2D" uid="uid://psggbfco2lwy" path="res://Sprites/Enemies/BAT/Bat_Death.png" id="2_ysgwv"]
+[ext_resource type="Texture2D" uid="uid://bwrnjoxya5fl7" path="res://Sprites/Enemies/BAT/Bat hit.png" id="3_2iht0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6do7"]
+atlas = ExtResource("2_ysgwv")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh5ne"]
+atlas = ExtResource("2_ysgwv")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndxbs"]
+atlas = ExtResource("2_ysgwv")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1o3mw"]
+atlas = ExtResource("2_ysgwv")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7faf"]
+atlas = ExtResource("2_ysgwv")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ii3"]
+atlas = ExtResource("3_2iht0")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih1yt"]
+atlas = ExtResource("1_a67yq")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fse1u"]
+atlas = ExtResource("1_a67yq")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysgwv"]
+atlas = ExtResource("1_a67yq")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iht0"]
+atlas = ExtResource("1_a67yq")
+region = Rect2(144, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lnlme"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6do7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh5ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndxbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1o3mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7faf")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1ii3")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih1yt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fse1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysgwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iht0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kpr8r"]
+
+[node name="Bat" type="CharacterBody2D" unique_id=479224850]
+collision_layer = 4
+script = ExtResource("1_ih1yt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1306369620]
+sprite_frames = SubResource("SpriteFrames_lnlme")
+animation = &"idle"
+frame_progress = 0.13531089
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1797243600]
+shape = SubResource("CircleShape2D_kpr8r")
