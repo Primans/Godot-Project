@@ -8,6 +8,10 @@ public partial class EnemyBat : Enemy
     {
         // kör basens _Ready() metod
         base._Ready();
+
+        //skriver över värden för EnemyBat
         Health = 2;
+        healthBar.MaxValue = Health;
+        healthBar.Value = Health;
     }
 }

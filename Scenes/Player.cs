@@ -33,6 +33,7 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        // hanterar själva rörelserna
         Vector2 direction = Input.GetVector(
         "move_left", "move_right", "move_up", "move_down"
         );
@@ -51,12 +52,12 @@ public partial class Player : CharacterBody2D
         else if (direction.Y < 0)
         {
             facingDirection = "up";
-            SwordHitbox.Position = new Vector2(-7, -20);
+            SwordHitbox.Position = new Vector2(-7, -15);
         }
         else if (direction.Y > 0)
         {
             facingDirection = "down";
-            SwordHitbox.Position = new Vector2(-7, 20);
+            SwordHitbox.Position = new Vector2(-7, 15);
         }
 
         Velocity = direction * 75;

@@ -89,6 +89,18 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_xeo28"]
 radius = 10.049875
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpr8r"]
+bg_color = Color(0.42352942, 1, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
 [node name="Slime" type="CharacterBody2D" unique_id=94997572]
 collision_layer = 2
 script = ExtResource("1_wovta")
@@ -96,9 +108,17 @@ script = ExtResource("1_wovta")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=456632012]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_lnlme")
-animation = &"death"
-frame = 3
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624361817]
 shape = SubResource("CircleShape2D_xeo28")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=94884382]
+offset_left = -11.0
+offset_top = -15.0
+offset_right = 11.0
+offset_bottom = -11.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_kpr8r")
+max_value = 5.0
+value = 5.0
+show_percentage = false
