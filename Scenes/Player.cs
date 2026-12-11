@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
     bool isAttacking = false;
     public int Damage = 1;
     private AnimatedSprite2D animation;
+    private AudioStreamPlayer2D walkingSound;
     private Area2D SwordHitbox;
 
 
@@ -15,7 +16,9 @@ public partial class Player : CharacterBody2D
     {
         animation = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
         SwordHitbox = GetNode<Area2D>("SwordHitbox");
+        walkingSound = GetNode<AudioStreamPlayer2D>("Walkingsound");
 
+        // monitoring är om den ska kolla vad som finns inuti eller ej
         SwordHitbox.Monitoring = false;
         SwordHitbox.BodyEntered += OnSwordHitboxBodyEntered;
     }
@@ -37,6 +40,18 @@ public partial class Player : CharacterBody2D
         Vector2 direction = Input.GetVector(
         "move_left", "move_right", "move_up", "move_down"
         );
+
+        if (direction != Vector2.Zero)
+        {
+            if (!walkingSound.Playing)
+            {
+                walkingSound.Play();
+            }
+        }
+        else
+        {
+            walkingSound.Stop();
+        }
 
         // kollar senaste direction
         if (direction.X < 0)

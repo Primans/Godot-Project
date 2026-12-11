@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cash131jjx7m5" path="res://Scenes/Enemy.cs" id="1_wovta"]
 [ext_resource type="Texture2D" uid="uid://cykvfhpf0ir4e" path="res://Sprites/Enemies/SLIME/Slime_Death.png" id="2_kpr8r"]
 [ext_resource type="Texture2D" uid="uid://cefy2gj1bcsgv" path="res://Sprites/Enemies/SLIME/Slime_Hurt.png" id="2_xeo28"]
+[ext_resource type="AudioStream" uid="uid://ceuys8trid8mu" path="res://Sounds/hitTEST.mp3" id="5_1exfc"]
+[ext_resource type="AudioStream" uid="uid://bl7mm0kik57fh" path="res://Sounds/deathTEST.mp3" id="5_mo1ky"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6bs3c"]
 atlas = ExtResource("2_kpr8r")
@@ -122,3 +124,11 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_kpr8r")
 max_value = 5.0
 value = 5.0
 show_percentage = false
+
+[node name="Deathsound" type="AudioStreamPlayer2D" parent="." unique_id=1448979756]
+stream = ExtResource("5_mo1ky")
+volume_db = 5.0
+
+[node name="Hitsound" type="AudioStreamPlayer2D" parent="." unique_id=261182914]
+stream = ExtResource("5_1exfc")
+volume_db = 5.0

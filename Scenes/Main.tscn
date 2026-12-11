@@ -31,3 +31,9 @@ position = Vector2(-49, -17)
 
 [node name="Bat" parent="." unique_id=479224850 instance=ExtResource("4_rgh2o")]
 position = Vector2(63, -35)
+
+[node name="Bat2" parent="." unique_id=1068790823 instance=ExtResource("4_rgh2o")]
+position = Vector2(83, -3)
+
+[node name="Bat3" parent="." unique_id=1916297693 instance=ExtResource("4_rgh2o")]
+position = Vector2(75, 36)
