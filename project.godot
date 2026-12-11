@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="StardewValleyTypeShit"
+config/name="DungeonTypeShitTest"
 run/main_scene="uid://cxn56mtjis1xo"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
