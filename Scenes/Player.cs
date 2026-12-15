@@ -12,6 +12,7 @@ public partial class Player : CharacterBody2D
     private AudioStreamPlayer2D walkingSound;
     private Area2D SwordHitbox;
     private ProgressBar playerHealthBar;
+    private Label playerHealthLabel;
 
 
     public override void _Ready()
@@ -20,9 +21,12 @@ public partial class Player : CharacterBody2D
         SwordHitbox = GetNode<Area2D>("SwordHitbox");
         walkingSound = GetNode<AudioStreamPlayer2D>("Walkingsound");
         playerHealthBar = GetNode<ProgressBar>("/root/Main Scene/UI/playerHealthBar");
+        playerHealthLabel = GetNode<Label>("/root/Main Scene/UI/playerHealthLabel");
 
         playerHealthBar.MaxValue = playerHealth;
         playerHealthBar.Value = playerHealth;
+
+        playerHealthLabel.Text = playerHealth.ToString();
 
         // monitoring är om den ska kolla vad som finns inuti eller ej
         SwordHitbox.Monitoring = false;
@@ -36,6 +40,8 @@ public partial class Player : CharacterBody2D
         {
             // litet E eftersom det är en variabel som skapas för Enemy klassen
             enemy.TakeDamage(Damage);
+
+            playerHealth -= 1;
         }
     }
 
@@ -43,6 +49,7 @@ public partial class Player : CharacterBody2D
     public override void _PhysicsProcess(double delta)
     {
         playerHealthBar.Value = playerHealth;
+        playerHealthLabel.Text = playerHealth.ToString();
 
         // hanterar själva rörelserna
         Vector2 direction = Input.GetVector(
