@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cefy2gj1bcsgv" path="res://Sprites/Enemies/SLIME/Slime_Hurt.png" id="2_xeo28"]
 [ext_resource type="AudioStream" uid="uid://ceuys8trid8mu" path="res://Sounds/hitTEST.mp3" id="5_1exfc"]
 [ext_resource type="AudioStream" uid="uid://bl7mm0kik57fh" path="res://Sounds/deathTEST.mp3" id="5_mo1ky"]
+[ext_resource type="FontFile" uid="uid://cvd1ar6voys4p" path="res://Fonts/ACME-REGULAR.TTF" id="7_6bs3c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6bs3c"]
 atlas = ExtResource("2_kpr8r")
@@ -103,6 +104,13 @@ corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
 
+[sub_resource type="LabelSettings" id="LabelSettings_6bs3c"]
+font = ExtResource("7_6bs3c")
+font_size = 10
+font_color = Color(0.772247, 0.7722471, 0.772247, 1)
+outline_size = 4
+outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
 [node name="Slime" type="CharacterBody2D" unique_id=94997572]
 collision_layer = 2
 script = ExtResource("1_wovta")
@@ -132,3 +140,12 @@ volume_db = 5.0
 [node name="Hitsound" type="AudioStreamPlayer2D" parent="." unique_id=261182914]
 stream = ExtResource("5_1exfc")
 volume_db = 5.0
+
+[node name="Healthlabel" type="Label" parent="." unique_id=1359133545]
+offset_left = -8.0
+offset_top = -28.0
+offset_right = 9.0
+offset_bottom = -13.0
+label_settings = SubResource("LabelSettings_6bs3c")
+horizontal_alignment = 1
+vertical_alignment = 1

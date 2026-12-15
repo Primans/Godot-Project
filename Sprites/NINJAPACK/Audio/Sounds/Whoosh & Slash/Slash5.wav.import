@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cgw8vs4a0vfy0"
+path="res://.godot/imported/Slash5.wav-f2659599cb0dd44cb8a7fa94138e54ac.sample"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Sounds/Whoosh & Slash/Slash5.wav"
+dest_files=["res://.godot/imported/Slash5.wav-f2659599cb0dd44cb8a7fa94138e54ac.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0nq1tunr8dda"
+path="res://.godot/imported/40 - Crypt.ogg-70d492500f06764fa6f81dcc6bc55310.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Musics/40 - Crypt.ogg"
+dest_files=["res://.godot/imported/40 - Crypt.ogg-70d492500f06764fa6f81dcc6bc55310.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

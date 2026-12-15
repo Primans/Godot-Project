@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bwrnjoxya5fl7" path="res://Sprites/Enemies/BAT/Bat hit.png" id="3_2iht0"]
 [ext_resource type="AudioStream" uid="uid://ceuys8trid8mu" path="res://Sounds/hitTEST.mp3" id="5_d6do7"]
 [ext_resource type="AudioStream" uid="uid://bl7mm0kik57fh" path="res://Sounds/deathTEST.mp3" id="6_yh5ne"]
+[ext_resource type="FontFile" uid="uid://cvd1ar6voys4p" path="res://Fonts/ACME-REGULAR.TTF" id="7_yh5ne"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d6do7"]
 atlas = ExtResource("2_ysgwv")
@@ -110,6 +111,13 @@ corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
 
+[sub_resource type="LabelSettings" id="LabelSettings_yh5ne"]
+font = ExtResource("7_yh5ne")
+font_size = 10
+font_color = Color(0.772247, 0.7722471, 0.772247, 1)
+outline_size = 4
+outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
 [node name="Bat" type="CharacterBody2D" unique_id=479224850]
 collision_layer = 4
 script = ExtResource("1_ih1yt")
@@ -139,3 +147,12 @@ volume_db = 5.0
 [node name="Deathsound" type="AudioStreamPlayer2D" parent="." unique_id=1134544845]
 stream = ExtResource("6_yh5ne")
 volume_db = 5.0
+
+[node name="Healthlabel" type="Label" parent="." unique_id=311174454]
+offset_left = -8.0
+offset_top = -28.0
+offset_right = 9.0
+offset_bottom = -13.0
+label_settings = SubResource("LabelSettings_yh5ne")
+horizontal_alignment = 1
+vertical_alignment = 1

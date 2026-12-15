@@ -4,12 +4,14 @@ using System.Security.Cryptography.X509Certificates;
 
 public partial class Player : CharacterBody2D
 {
-    private string facingDirection = "down";
+    private string facingDirection = "left";
     bool isAttacking = false;
     public int Damage = 1;
+    public int playerHealth = 100;
     private AnimatedSprite2D animation;
     private AudioStreamPlayer2D walkingSound;
     private Area2D SwordHitbox;
+    private ProgressBar playerHealthBar;
 
 
     public override void _Ready()
@@ -17,6 +19,10 @@ public partial class Player : CharacterBody2D
         animation = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
         SwordHitbox = GetNode<Area2D>("SwordHitbox");
         walkingSound = GetNode<AudioStreamPlayer2D>("Walkingsound");
+        playerHealthBar = GetNode<ProgressBar>("/root/Main Scene/UI/playerHealthBar");
+
+        playerHealthBar.MaxValue = playerHealth;
+        playerHealthBar.Value = playerHealth;
 
         // monitoring är om den ska kolla vad som finns inuti eller ej
         SwordHitbox.Monitoring = false;
@@ -36,6 +42,8 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        playerHealthBar.Value = playerHealth;
+
         // hanterar själva rörelserna
         Vector2 direction = Input.GetVector(
         "move_left", "move_right", "move_up", "move_down"
@@ -54,23 +62,39 @@ public partial class Player : CharacterBody2D
         }
 
         // kollar senaste direction
-        if (direction.X < 0)
-        {
+        if (direction.Y < 0 && direction.X < 0)
+        {   // upp och vänster
+            SwordHitbox.Position = new Vector2(-20, -15);
+        }
+        else if (direction.Y < 0 && direction.X > 0)
+        {   // upp och höger
+            SwordHitbox.Position = new Vector2(9, -15);
+        }
+        else if (direction.Y > 0 && direction.X < 0)
+        {   // ner och vänster
+            SwordHitbox.Position = new Vector2(-20, 15);
+        }
+        else if (direction.Y > 0 && direction.X > 0)
+        {   // ner och höger
+            SwordHitbox.Position = new Vector2(9, 15);
+        }
+        else if (direction.X < 0)
+        {   // vänster
             facingDirection = "left";
             SwordHitbox.Position = new Vector2(-20, 0);
         }
         else if (direction.X > 0)
-        {
+        {   // höger
             facingDirection = "right";
-            SwordHitbox.Position = new Vector2(6, 0);
+            SwordHitbox.Position = new Vector2(9, 0);
         }
         else if (direction.Y < 0)
-        {
+        {   // upp
             facingDirection = "up";
             SwordHitbox.Position = new Vector2(-7, -15);
         }
         else if (direction.Y > 0)
-        {
+        {   // ner
             facingDirection = "down";
             SwordHitbox.Position = new Vector2(-7, 15);
         }

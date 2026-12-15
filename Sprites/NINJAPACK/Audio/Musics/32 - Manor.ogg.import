@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://tv8yvd53cu"
+path="res://.godot/imported/32 - Manor.ogg-a9c4203372689751b694266bf4a9463c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Musics/32 - Manor.ogg"
+dest_files=["res://.godot/imported/32 - Manor.ogg-a9c4203372689751b694266bf4a9463c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c8x0sdfc81hd5"
+path="res://.godot/imported/14 - Curse.ogg-20b16997ee4e1b8d4feca27c91ac2f5c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Musics/14 - Curse.ogg"
+dest_files=["res://.godot/imported/14 - Curse.ogg-20b16997ee4e1b8d4feca27c91ac2f5c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

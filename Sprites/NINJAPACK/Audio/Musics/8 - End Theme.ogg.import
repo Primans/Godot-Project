@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c1fs6c3avgy7y"
+path="res://.godot/imported/8 - End Theme.ogg-391d4657ef732c41f104bfdefbd06fbc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Musics/8 - End Theme.ogg"
+dest_files=["res://.godot/imported/8 - End Theme.ogg-391d4657ef732c41f104bfdefbd06fbc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

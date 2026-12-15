@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://y1nftqybpub0"
+path="res://.godot/imported/19 - Ascension.ogg-d71c886d2d8bcc5ab226115961df7ac4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sprites/NINJAPACK/Audio/Musics/19 - Ascension.ogg"
+dest_files=["res://.godot/imported/19 - Ascension.ogg-d71c886d2d8bcc5ab226115961df7ac4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
