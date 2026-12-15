@@ -48,95 +48,98 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        playerHealthBar.Value = playerHealth;
-        playerHealthLabel.Text = playerHealth.ToString();
-
-        // hanterar själva rörelserna
-        Vector2 direction = Input.GetVector(
-        "move_left", "move_right", "move_up", "move_down"
-        );
-
-        if (direction != Vector2.Zero)
+        if (!IntroVideo.IntroIsPlaying)
         {
-            if (!walkingSound.Playing)
+            playerHealthBar.Value = playerHealth;
+            playerHealthLabel.Text = playerHealth.ToString();
+
+            // hanterar själva rörelserna
+            Vector2 direction = Input.GetVector(
+            "move_left", "move_right", "move_up", "move_down"
+            );
+
+            if (direction != Vector2.Zero)
             {
-                walkingSound.Play();
+                if (!walkingSound.Playing)
+                {
+                    walkingSound.Play();
+                }
             }
-        }
-        else
-        {
-            walkingSound.Stop();
-        }
-
-        // kollar senaste direction
-        if (direction.Y < 0 && direction.X < 0)
-        {   // upp och vänster
-            SwordHitbox.Position = new Vector2(-20, -15);
-        }
-        else if (direction.Y < 0 && direction.X > 0)
-        {   // upp och höger
-            SwordHitbox.Position = new Vector2(9, -15);
-        }
-        else if (direction.Y > 0 && direction.X < 0)
-        {   // ner och vänster
-            SwordHitbox.Position = new Vector2(-20, 15);
-        }
-        else if (direction.Y > 0 && direction.X > 0)
-        {   // ner och höger
-            SwordHitbox.Position = new Vector2(9, 15);
-        }
-        else if (direction.X < 0)
-        {   // vänster
-            facingDirection = "left";
-            SwordHitbox.Position = new Vector2(-20, 0);
-        }
-        else if (direction.X > 0)
-        {   // höger
-            facingDirection = "right";
-            SwordHitbox.Position = new Vector2(9, 0);
-        }
-        else if (direction.Y < 0)
-        {   // upp
-            facingDirection = "up";
-            SwordHitbox.Position = new Vector2(-7, -15);
-        }
-        else if (direction.Y > 0)
-        {   // ner
-            facingDirection = "down";
-            SwordHitbox.Position = new Vector2(-7, 15);
-        }
-
-        Velocity = direction * 75;
-        MoveAndSlide();
-
-
-        // kollar om man attackerar, då avslutar den _PhysicsProcess tills attacken är klar
-        // om man inte attackerar så sätter den isAttacking till false och fortsätter _PshysicsProcess funktionen som vanligt
-        if (isAttacking)
-        {
-            if (!animation.IsPlaying())
+            else
             {
-                isAttacking = false;
-                SwordHitbox.Monitoring = false;
+                walkingSound.Stop();
             }
-            return;
-        }
 
-        if (Input.IsActionJustPressed("attack"))
-        {
-            isAttacking = true;
-            animation.Play("attack_" + facingDirection);
-            SwordHitbox.Monitoring = true;
-            return;
-        }
+            // kollar senaste direction
+            if (direction.Y < 0 && direction.X < 0)
+            {   // upp och vänster
+                SwordHitbox.Position = new Vector2(-20, -15);
+            }
+            else if (direction.Y < 0 && direction.X > 0)
+            {   // upp och höger
+                SwordHitbox.Position = new Vector2(9, -15);
+            }
+            else if (direction.Y > 0 && direction.X < 0)
+            {   // ner och vänster
+                SwordHitbox.Position = new Vector2(-20, 15);
+            }
+            else if (direction.Y > 0 && direction.X > 0)
+            {   // ner och höger
+                SwordHitbox.Position = new Vector2(9, 15);
+            }
+            else if (direction.X < 0)
+            {   // vänster
+                facingDirection = "left";
+                SwordHitbox.Position = new Vector2(-20, 0);
+            }
+            else if (direction.X > 0)
+            {   // höger
+                facingDirection = "right";
+                SwordHitbox.Position = new Vector2(9, 0);
+            }
+            else if (direction.Y < 0)
+            {   // upp
+                facingDirection = "up";
+                SwordHitbox.Position = new Vector2(-7, -15);
+            }
+            else if (direction.Y > 0)
+            {   // ner
+                facingDirection = "down";
+                SwordHitbox.Position = new Vector2(-7, 15);
+            }
 
-        if (direction == Vector2.Zero)
-        {
-            animation.Play("idle_" + facingDirection);
-        }
-        else
-        {
-            animation.Play("run_" + facingDirection);
+            Velocity = direction * 75;
+            MoveAndSlide();
+
+
+            // kollar om man attackerar, då avslutar den _PhysicsProcess tills attacken är klar
+            // om man inte attackerar så sätter den isAttacking till false och fortsätter _PshysicsProcess funktionen som vanligt
+            if (isAttacking)
+            {
+                if (!animation.IsPlaying())
+                {
+                    isAttacking = false;
+                    SwordHitbox.Monitoring = false;
+                }
+                return;
+            }
+
+            if (Input.IsActionJustPressed("attack"))
+            {
+                isAttacking = true;
+                animation.Play("attack_" + facingDirection);
+                SwordHitbox.Monitoring = true;
+                return;
+            }
+
+            if (direction == Vector2.Zero)
+            {
+                animation.Play("idle_" + facingDirection);
+            }
+            else
+            {
+                animation.Play("run_" + facingDirection);
+            }
         }
     }
 }
