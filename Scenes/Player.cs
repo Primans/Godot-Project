@@ -40,8 +40,6 @@ public partial class Player : CharacterBody2D
         {
             // litet E eftersom det är en variabel som skapas för Enemy klassen
             enemy.TakeDamage(Damage);
-
-            playerHealth -= 1;
         }
     }
 

@@ -17,9 +17,9 @@ public partial class IntroVideo : CanvasLayer
 		video.Play();
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	private void OnVideoFinished()
 	{
+		// tar bort introt och gör att man kan spela när det är klart
 		IntroIsPlaying = false;
 		QueueFree();
 	}
