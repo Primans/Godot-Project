@@ -13,5 +13,8 @@ public partial class EnemyBat : Enemy
         Health = 2;
         healthBar.MaxValue = Health;
         healthBar.Value = Health;
+
+        xpAmount = 5;
+
     }
 }

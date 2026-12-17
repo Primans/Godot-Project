@@ -7,11 +7,15 @@ public partial class Enemy : CharacterBody2D
 {
     // laddar in animationerna
     private AnimatedSprite2D animation;
+    // laddar in spelaren
+    private Player player;
     public ProgressBar healthBar;
     public AudioStreamPlayer2D hitSound;
     public AudioStreamPlayer2D deathSound;
     public Label healthLabel;
+    private bool isDead = false;
     public int Health = 5;
+    public int xpAmount = 10;
 
     public void TakeDamage(int Damage)
     {
@@ -19,12 +23,13 @@ public partial class Enemy : CharacterBody2D
         healthBar.Value -= Damage;
         healthBar.Visible = true;
 
+
         // gör att enemy health kan bli minst 0
         Health = Math.Max(Health, 0);
 
         healthLabel.Text = Health + "/" + healthBar.MaxValue;
 
-        if (Health > 0)
+        if (Health > 0 && !isDead)
         {
             hitSound.Play();
             animation.Play("hit");
@@ -32,8 +37,9 @@ public partial class Enemy : CharacterBody2D
             return;
         }
 
-        if (Health == 0)
+        if (Health == 0 && !isDead)
         {
+            isDead = true;
             deathSound.Play();
             GD.Print(Name + " has been killed!");
             animation.Play("death");
@@ -50,6 +56,7 @@ public partial class Enemy : CharacterBody2D
         }
         else if (animation.Animation == "death")
         {
+            player.GainXP(xpAmount);
             QueueFree();
         }
     }
@@ -62,6 +69,7 @@ public partial class Enemy : CharacterBody2D
         deathSound = GetNode<AudioStreamPlayer2D>("Deathsound");
         healthLabel = GetNode<Label>("Healthlabel");
         animation.AnimationFinished += OnAnimationFinished;
+        player = GetNode<Player>("/root/Main Scene/Player");
 
         healthBar.Visible = false;
         healthBar.MaxValue = Health;

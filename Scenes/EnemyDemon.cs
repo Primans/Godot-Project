@@ -12,5 +12,6 @@ public partial class EnemyDemon : Enemy
         Health = 20;
         healthBar.MaxValue = Health;
         healthBar.Value = Health;
+        xpAmount = 50;
     }
 }

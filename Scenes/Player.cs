@@ -8,11 +8,16 @@ public partial class Player : CharacterBody2D
     bool isAttacking = false;
     public int Damage = 1;
     public int playerHealth = 100;
+    public int playerXP = 0;
+    public int playerLevel = 1;
     private AnimatedSprite2D animation;
     private AudioStreamPlayer2D walkingSound;
     private Area2D SwordHitbox;
     private ProgressBar playerHealthBar;
+    private ProgressBar playerXPBar;
     private Label playerHealthLabel;
+    private Label playerXPLabel;
+    private Label playerLevelLabel;
 
 
     public override void _Ready()
@@ -22,15 +27,48 @@ public partial class Player : CharacterBody2D
         walkingSound = GetNode<AudioStreamPlayer2D>("Walkingsound");
         playerHealthBar = GetNode<ProgressBar>("/root/Main Scene/UI/playerHealthBar");
         playerHealthLabel = GetNode<Label>("/root/Main Scene/UI/playerHealthLabel");
+        playerXPBar = GetNode<ProgressBar>("/root/Main Scene/UI/playerXPBar");
+        playerXPLabel = GetNode<Label>("/root/Main Scene/UI/playerXPLabel");
+        playerLevelLabel = GetNode<Label>("/root/Main Scene/UI/playerLevelLabel");
+
 
         playerHealthBar.MaxValue = playerHealth;
         playerHealthBar.Value = playerHealth;
 
         playerHealthLabel.Text = playerHealth.ToString();
 
+        playerXPBar.MaxValue = 100;
+        playerXPBar.Value = playerXP;
+        playerXPLabel.Text = playerXP.ToString();
+        playerLevelLabel.Text = playerLevel.ToString();
+
+
         // monitoring är om den ska kolla vad som finns inuti eller ej
         SwordHitbox.Monitoring = false;
         SwordHitbox.BodyEntered += OnSwordHitboxBodyEntered;
+    }
+
+    public void GainXP(int xpAmount)
+    {
+        playerXP += xpAmount;
+
+        if (playerXP >= 100)
+        {
+            while (playerXP >= 100)
+            {
+                playerXP -= 100;
+                playerLevel++;
+                Damage++;
+
+                GD.Print("Player leveled up! New level: " + playerLevel);
+                GD.Print("Damage increased by 1!");
+            }
+
+            playerLevelLabel.Text = playerLevel.ToString();
+        }
+
+        playerXPLabel.Text = playerXP.ToString();
+        playerXPBar.Value = playerXP;
     }
 
 
